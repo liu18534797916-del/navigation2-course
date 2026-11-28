@@ -52,8 +52,8 @@ controller_server:
     use_realtime_priority: false
     progress_checker:
       plugin: nav2_controller::SimpleProgressChecker
-      required_movement_radius: 0.5
-      movement_time_allowance: 10.0
+      required_movement_radius: 0.25   # было 0.5: машина выдаёт 6-12 Гц вместо 20, старый порог давал ложные abort
+      movement_time_allowance: 20.0   # было 10.0
     goal_checker:
       plugin: "nav2_controller::SimpleGoalChecker"
       xy_goal_tolerance: 0.25
@@ -211,7 +211,7 @@ global_costmap:
       inflation_layer:
         plugin: nav2_costmap_2d::InflationLayer
         enabled: true
-        inflation_radius: 0.5
+        inflation_radius: 0.6   # было 0.5: меньше вписанного радиуса 0.513 -> ERROR каждые 50 мс
         cost_scaling_factor: 1.0
         inflate_unknown: false
         inflate_around_unknown: true
@@ -258,7 +258,7 @@ local_costmap:
       inflation_layer:
         plugin: nav2_costmap_2d::InflationLayer
         enabled: true
-        inflation_radius: 0.5
+        inflation_radius: 0.6   # было 0.5: меньше вписанного радиуса 0.513 -> ERROR каждые 50 мс
         cost_scaling_factor: 1.0
         inflate_unknown: false
         inflate_around_unknown: true
