@@ -40,7 +40,7 @@ controller_server:
   ros__parameters:
     enable_stamped_cmd_vel: true   # TwistStamped -> diff_drive_controller/cmd_vel
     use_sim_time: True
-    controller_frequency: 10.0    # HW4: 与 model_dt 0.05 解耦，100 ms 对 0.3 m/s 足够
+    controller_frequency: 10.0    # HW4: 20 Hz 降到 10 Hz 省 CPU；同时须满足 >= 1/model_dt(0.1)
     min_x_velocity_threshold: 0.001
     min_y_velocity_threshold: 0.5
     min_theta_velocity_threshold: 0.001
