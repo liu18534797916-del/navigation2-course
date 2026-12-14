@@ -23,7 +23,7 @@ bt_navigator:
 planner_server:
   ros__parameters:
     use_sim_time: True
-    expected_planner_frequency: 20.0
+    expected_planner_frequency: 2.0    # HW4: 20 Hz 定时器在 12 核满载时反而抢 CPU
     planner_plugins: ["GridBased"]
     GridBased:
       plugin: nav2_smac_planner::SmacPlanner2D
@@ -40,7 +40,7 @@ controller_server:
   ros__parameters:
     enable_stamped_cmd_vel: true   # TwistStamped -> diff_drive_controller/cmd_vel
     use_sim_time: True
-    controller_frequency: 20.0
+    controller_frequency: 10.0    # HW4: 与 model_dt 0.05 解耦，100 ms 对 0.3 m/s 足够
     min_x_velocity_threshold: 0.001
     min_y_velocity_threshold: 0.5
     min_theta_velocity_threshold: 0.001
@@ -53,7 +53,7 @@ controller_server:
     progress_checker:
       plugin: nav2_controller::SimpleProgressChecker
       required_movement_radius: 0.25   # было 0.5: машина выдаёт 6-12 Гц вместо 20, старый порог давал ложные abort
-      movement_time_allowance: 20.0   # было 10.0
+      movement_time_allowance: 30.0   # было 10.0 -> 20 -> 30: gz GUI 满载时偶发饥饿
     goal_checker:
       plugin: "nav2_controller::SimpleGoalChecker"
       xy_goal_tolerance: 0.25
@@ -61,9 +61,10 @@ controller_server:
       stateful: True
     MPPI:
       plugin: "nav2_mppi_controller::MPPIController"
-      time_steps: 56
-      model_dt: 0.05
-      batch_size: 2000
+      time_steps: 40
+      model_dt: 0.1     # HW4: controller_frequency 10 Hz 必须 >= 1/model_dt；
+                        # 40 步 x 0.1 s = 4 s 前视（原来 56 x 0.05 = 2.8 s）
+      batch_size: 600
       vx_std: 0.2
       vy_std: 0.0
       wz_std: 0.4
@@ -188,7 +189,11 @@ global_costmap:
       # SCOUT 0.925 x 0.38 -> прямоугольный footprint
       footprint: "[[0.4625, 0.19], [0.4625, -0.19], [-0.4625, -0.19], [-0.4625, 0.19]]"
       resolution: 0.05
-      track_unknown_space: true
+      # unknown (-1) must be treated as free space, otherwise SmacPlanner2D
+      # (lethal_cost_threshold 253) sees 255 and reports "no valid path found".
+      # With resolution 0.05 the lidar rays are far denser than the cells, but
+      # unknown cells still survive between the rays and around the map border.
+      track_unknown_space: false
       plugins: ["static_layer", "obstacle_layer", "inflation_layer"]
       obstacle_layer:
         plugin: nav2_costmap_2d::ObstacleLayer
@@ -227,8 +232,8 @@ local_costmap:
   local_costmap:
     ros__parameters:
       use_sim_time: True
-      update_frequency: 5.0
-      publish_frequency: 2.0
+      update_frequency: 3.0
+      publish_frequency: 1.0
       global_frame: odom
       robot_base_frame: base_footprint
       rolling_window: true

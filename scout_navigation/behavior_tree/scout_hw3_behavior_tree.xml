@@ -104,10 +104,16 @@
                   backup_speed="0.15"
                   time_allowance="10"/>
 
+          <!-- the GetCurrentPose at the top of the tree runs only once, so it
+               holds the START pose; take a fresh pose after the recovery motions -->
+          <GetCurrentPose name="GetCurrentPoseAfterRecovery"
+                          global_frame="map"
+                          current_pose="{recovery_pose}"/>
+
           <!-- farther than 1 m -> continue with another attempt, otherwise stop -->
           <Inverter name="StillFarFromGoal">
             <ArePosesNear name="GoalCloserThan1m"
-                          ref_pose="{current_pose}"
+                          ref_pose="{recovery_pose}"
                           target_pose="{goal}"
                           tolerance="1.0"
                           global_frame="map"/>

@@ -12,3 +12,13 @@
   ros_type_name: "rosgraph_msgs/msg/Clock"
   gz_type_name: "gz.msgs.Clock"
   direction: GZ_TO_ROS
+
+# Истинная поза робота из Gazebo (/world/default/pose/info -> TFMessage).
+# Нужна только для отладочного замкнутого контура при прогоне SLAM-экспериментов:
+# по одной одометрии skid-steer уходит от истины на десятки градусов и карта
+# рвётся. Это обычный топик, а не /tf, на работу навигации не влияет.
+- ros_topic_name: "<robot_namespace>/gt_pose"
+  gz_topic_name: "/world/default/dynamic_pose/info"
+  ros_type_name: "tf2_msgs/msg/TFMessage"
+  gz_type_name: "gz.msgs.Pose_V"
+  direction: GZ_TO_ROS

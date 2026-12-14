@@ -1,0 +1,8 @@
+tag=base
+launch_arg do_loop_closing=true
+launch_arg minimum_time_interval=0.5
+Boolean value is: True
+Double value is: 0.5
+Double value is: 0.05
+Boolean value is: True
+Double value is: 0.5

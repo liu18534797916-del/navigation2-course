@@ -24,7 +24,14 @@
 
     wheel_separation: 0.58306
     wheel_radius: 0.16459
-    wheel_separation_multiplier: 1.0
+    # Калибровка skid-steer: при повороте четыре колеса скользят боком,
+    # поэтому фактический угол поворота меньше заданного. Замер в Gazebo
+    # (0.4 rad/s × 3.93 s = 1.572 rad):
+    #   multiplier 1.00 → 0.881 rad (56%)
+    #   multiplier 1.58 → 1.248 rad (79%), odom 1.290
+    #   multiplier 2.00 → 1.578 rad (100.4%), odom 1.566, реверс симметричен
+    # Множитель увеличивает эффективную колею и в команде, и в одометрии.
+    wheel_separation_multiplier: 1.59
     left_wheel_radius_multiplier: 1.0
     right_wheel_radius_multiplier: 1.0
 

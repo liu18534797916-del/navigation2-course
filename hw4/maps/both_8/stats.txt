@@ -1,0 +1,7 @@
+=== map ===
+  原图     151 x 151 px @ 0.05 m/px
+  统计窗口 x -1.02..5.98  y -0.60..6.50  (140 x 142 px = 49.7 m2)
+  free       16719 px =   41.80 m2
+  occupied     244 px =    0.61 m2
+  unknown     2917 px =    7.29 m2
+  覆盖率   85.33 %  (窗口内 free+occupied)
